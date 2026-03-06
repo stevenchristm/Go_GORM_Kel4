@@ -20,7 +20,6 @@ func KoneksiDatabase() {
 
 	fmt.Println("Koneksi Database Berhasil!")
 
-	// Migrasi semua tabel baru sesuai ERD
 	database.AutoMigrate(
 		&models.User{},
 		&models.Lahan{},
@@ -31,3 +30,4 @@ func KoneksiDatabase() {
 
 	DB = database
 }
+
