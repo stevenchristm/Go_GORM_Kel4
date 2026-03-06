@@ -8,7 +8,6 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// --- USER ---
 func CreateUser(ctx *gin.Context) {
 	var user models.User
 	if err := ctx.ShouldBindJSON(&user); err != nil {
@@ -25,7 +24,6 @@ func GetUser(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{"data": users})
 }
 
-// --- LAHAN ---
 func CreateLahan(ctx *gin.Context) {
 	var lahan models.Lahan
 	if err := ctx.ShouldBindJSON(&lahan); err != nil {
@@ -36,7 +34,6 @@ func CreateLahan(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, lahan)
 }
 
-// --- TANAMAN ---
 func CreateTanaman(ctx *gin.Context) {
 	var tanaman models.Tanaman
 	if err := ctx.ShouldBindJSON(&tanaman); err != nil {
@@ -47,7 +44,6 @@ func CreateTanaman(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, tanaman)
 }
 
-// --- OPTIMASI ---
 func CreateOptimasi(ctx *gin.Context) {
 	var optimasi models.HasilOptimasi
 	if err := ctx.ShouldBindJSON(&optimasi); err != nil {
@@ -58,7 +54,6 @@ func CreateOptimasi(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, optimasi)
 }
 
-// --- REMINDER ---
 func CreateReminder(ctx *gin.Context) {
 	var reminder models.Reminder
 	if err := ctx.ShouldBindJSON(&reminder); err != nil {
@@ -68,3 +63,4 @@ func CreateReminder(ctx *gin.Context) {
 	Koneksi.DB.Create(&reminder)
 	ctx.JSON(http.StatusOK, reminder)
 }
+
